@@ -33,9 +33,10 @@ npx cf kv keys delete <キー> --namespace-id 1b6f80c5001843c8bfec7d81fff53783
 
 ```sh
 npm ci
-npm run dev      # ローカルの KV を使う
-npm run deploy
+npm run dev   # ローカルの KV を使う
 ```
+
+`main` にマージすると、Cloudflare Workers Builds が自動で本番にデプロイする。手元からのデプロイは不要。
 
 ---
 
