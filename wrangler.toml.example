@@ -1,8 +1,3 @@
 [[kv_namespaces]]
 binding = "KV"
 id = ""
-
-# USERNAME と PASSWORD はここに書かない
-#   ローカル: .dev.vars に USERNAME=... / PASSWORD=... を書く
-#   本番:     npx wrangler pages secret put USERNAME
-#             npx wrangler pages secret put PASSWORD

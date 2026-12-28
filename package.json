@@ -10,9 +10,7 @@
     "deploy": "$npm_execpath run build && wrangler pages deploy dist"
   },
   "dependencies": {
-    "@hono/zod-validator": "^0.9.1",
-    "hono": "^5.0.4",
-    "zod": "^4.6.7"
+    "hono": "^5.0.4"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",
