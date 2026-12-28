@@ -1,21 +1,39 @@
 # url-shortener
 
-KV に登録した URL へリダイレクトするだけの短縮 URL サービス。登録用の画面や API は持たない。
+KV に登録した URL へリダイレクトするだけの短縮 URL サービス（Cloudflare Workers）。登録用の画面や API は持たない。
 
 ## 短縮 URL の登録
 
 ```sh
-npx wrangler kv key put --remote --namespace-id <KV の ID> <キー> "https://example.com"
+npx cf auth login   # 初回だけ
+npx cf kv keys put <キー> --namespace-id 1b6f80c5001843c8bfec7d81fff53783 --body "https://example.com"
 ```
 
-- キーに使えるのは英数字と `-` `_`
-- 登録できるのは `http` / `https` の URL だけ（それ以外は 404 になる）
-- 同じキーに登録すると上書きされる
+`https://url.ran350.dev/<キー>` で開ける。デプロイは不要。
 
-## デプロイ
+### キーのルール
+
+- 使える文字: 英字、数字、`-`、`_`、日本語（漢字・ひらがな・カタカナ）
+- 最大 50 文字
+- 大文字と小文字は区別する
+- それ以外（`.`、`/`、`%`、スペース、絵文字など）は、KV に登録できても開くと 404 になる
+- 日本語はそのまま登録する（`%E6...` の形にしない）
+- 同じキーに登録すると、警告なしに上書きされる
+
+登録できるのは `http` / `https` の URL だけ。それ以外は 404 になる。
+
+### 一覧と削除
+
+```sh
+npx cf kv keys list --namespace-id 1b6f80c5001843c8bfec7d81fff53783
+npx cf kv keys delete <キー> --namespace-id 1b6f80c5001843c8bfec7d81fff53783
+```
+
+## 開発とデプロイ
 
 ```sh
 npm ci
+npm run dev      # ローカルの KV を使う
 npm run deploy
 ```
 
