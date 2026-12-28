@@ -2,6 +2,7 @@
 binding = "KV"
 id = ""
 
-[vars]
-USERNAME = ""
-PASSWORD = ""
+# USERNAME と PASSWORD はここに書かない
+#   ローカル: .dev.vars に USERNAME=... / PASSWORD=... を書く
+#   本番:     npx wrangler pages secret put USERNAME
+#             npx wrangler pages secret put PASSWORD

@@ -7,7 +7,8 @@ import { Bindings } from "../bindings";
 import { basicAuthMiddleware } from "../middleware/basicAuth";
 
 const schema = z.object({
-  url: z.string().url(),
+  // javascript: や data: を登録させない
+  url: z.url({ protocol: /^https?$/ }),
 });
 
 const validator = zValidator("form", schema, (result, c) => {
