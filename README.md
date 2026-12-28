@@ -1,3 +1,28 @@
+# url-shortener
+
+KV に登録した URL へリダイレクトするだけの短縮 URL サービス。登録用の画面や API は持たない。
+
+## 短縮 URL の登録
+
+```sh
+npx wrangler kv key put --remote --namespace-id <KV の ID> <キー> "https://example.com"
+```
+
+- キーに使えるのは英数字と `-` `_`
+- 登録できるのは `http` / `https` の URL だけ（それ以外は 404 になる）
+- 同じキーに登録すると上書きされる
+
+## デプロイ
+
+```sh
+npm ci
+npm run deploy
+```
+
+---
+
+以下はフォーク元のチュートリアル。現在のコードとは異なる。
+
 # Creating URL Shortener with Cloudflare Pages
 
 Let's create a super simple URL Shortener with Cloudflare Pages!
